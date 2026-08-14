@@ -1,11 +1,12 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=30&pause=1000&color=00FFC6&center=true&vCenter=true&width=820&height=60&lines=fathi+ghanem;backend+engineer+%E2%80%94+java+%C2%B7+spring+%C2%B7+go;founder+%40+fggstore.com+since+2018;i+build+the+systems+that+sell+the+games" alt="Fathi Ghanem" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=30&pause=1000&color=00FFC6&center=true&vCenter=true&width=820&height=60&lines=fathi+ghanem;backend+engineer+%E2%80%94+java+%C2%B7+python+%C2%B7+go;founder+%40+fggstore.com+since+2018;i+build+the+systems+that+sell+the+games" alt="Fathi Ghanem" />
 
 <br/>
 
 **`AMMAN, JORDAN`** &nbsp;·&nbsp; **`UTC+3`** &nbsp;·&nbsp; **`ALWAYS ONLINE`**
 
+[![Portfolio](https://img.shields.io/badge/fathighanem.com-enter_player1-6E00FF?style=flat-square&labelColor=0D1117)](https://fathighanem.com)
 [![fggstore](https://img.shields.io/badge/fggstore.com-visit_the_store-00FFC6?style=flat-square&labelColor=0D1117)](https://fggstore.com)
 [![LinkedIn](https://img.shields.io/badge/linkedin-connect-0077B5?style=flat-square&labelColor=0D1117&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fathi-ghanem/)
 [![Email](https://img.shields.io/badge/email-say_hi-D14836?style=flat-square&labelColor=0D1117&logo=gmail&logoColor=white)](mailto:fathii.ghanem@gmail.com)
@@ -22,11 +23,12 @@ $ systemctl status fathi.service
      Loaded: loaded (/etc/systemd/system/fathi.service; enabled; vendor preset: caffeinated)
      Active: active (running) since 2018; 8y uptime
    Main PID: 1337 (fggstore)
-      Tasks: 3 (limit: sleep)
+      Tasks: 4 (limit: sleep)
      CGroup: /system.slice/fathi.service
-             ├─1337 fggstore --region=MENA --fulfillment=automated --hours=24/7
+             ├─1337 fggstore   --region=MENA --fulfillment=automated --hours=24/7
              ├─1338 spring-boot --profile=enterprise --scale=national
-             └─1339 dualsense --input=/dev/controller --purpose=research
+             ├─1339 player1     --serve=fathighanem.com --stack=angular
+             └─1340 dualsense   --input=/dev/controller --purpose=research
 ```
 
 ---
@@ -49,7 +51,7 @@ I run three services. They share a database and a caffeine budget.
 │                   │          │                    │          │                    │
 │ enterprise java   │          │ gaming e-commerce  │          │ whatever i can't   │
 │ spring boot       │          │ founded 2018       │          │ stop thinking      │
-│ rules engines     │          │ digital goods      │          │ about at 2am       │
+│ national scale    │          │ digital goods      │          │ about at 2am       │
 │ real users, real  │          │ mine. top to       │          │                    │
 │ consequences      │          │ bottom.            │          │ ships or dies      │
 └───────────────────┘          └────────────────────┘          └────────────────────┘
@@ -81,27 +83,27 @@ That's not a side project on a résumé — it's eight years of being the engine
 ## `~` THE LOADOUT
 
 ```yaml
-backend:
-  primary:    [ Java 17, Spring Boot, Go ]
-  secondary:  [ Python, Node.js ]
-  patterns:   [ DDD, modular monolith, event-driven, rules engines ]
+core:
+  java:     [ Java 17, Spring Boot, DDD, modular monolith ]
+  python:   [ automation, scraping, data pipelines, image generation ]
+  go:       [ microservices, LLM agents, high-throughput workers ]
 
 data:
-  stores:     [ PostgreSQL, Redis ]
-  decisions:  [ IBM ODM ]
-
-frontend:
-  web:        [ Next.js, TypeScript, Tailwind ]
-  creative:   [ Three.js, Remotion, SVG animation ]
+  stores:   [ PostgreSQL, Redis ]
+  patterns: [ event-driven, async workers, idempotent fulfillment ]
 
 ship:
-  infra:      [ Docker, Kubernetes (k3s), Hetzner, nginx ]
-  ci:         [ GitHub Actions, Railway ]
-  daily:      [ Linux, Zsh, IntelliJ, git ]
+  infra:    [ Docker, Kubernetes (k3s), Hetzner, nginx ]
+  ci:       [ GitHub Actions, Railway ]
+  daily:    [ Linux, Zsh, IntelliJ, git ]
+
+also:
+  web:      [ Next.js, Angular, TypeScript ]
+  creative: [ Three.js, Remotion, SVG animation ]
 
 domain:
-  known_for:  [ digital goods fulfillment, payment integration,
-                marketplace pricing, LLM in production ]
+  known_for: [ digital goods fulfillment, payment integration,
+               marketplace pricing, LLM in production ]
 ```
 
 ---
@@ -132,12 +134,12 @@ LLM support agent living in FGGStore's DMs. Learned from real conversations, not
 </td>
 <td width="33%" valign="top">
 
-### 🏛️ Enterprise Rules
-Decision engines for government-scale insurance claims. Boring on the outside, brutal on the inside.
+### ⚙️ Store Automation
+The unglamorous engine room — scrapers, multi-region price intelligence, automated content pipelines that publish without me.
 
-`Java` `Spring Boot` `IBM ODM`
+`Python` `Selenium` `Pillow`
 
-**`STATUS: SHIPPING`**
+**`STATUS: IN PROD`**
 
 </td>
 </tr>
@@ -156,8 +158,9 @@ Decision engines for government-scale insurance claims. Boring on the outside, b
     a REST API was. Still running it.
 
 🥇  GOLD ─ "Cleared the Enterprise Raid"
-    Took a rules engine I'd never heard of and shipped it to production
-    for a national insurance system.
+    Dropped into an unfamiliar enterprise Java stack and shipped to
+    production for a system operating at national scale, where "it
+    works on my machine" is not a defence.
 
 🥈  SILVER ─ "Speaks Both Languages"
     Fluent in Spring Boot AND in what a 17-year-old customer means
@@ -200,8 +203,11 @@ Also, yes: **competitive FPS after deploys**, RPGs on weekends, and `GG WP` is a
 
 **Building in gaming or e-commerce?** I've made every mistake in this space already. Let's talk before you make them too.
 
+Full case studies and the long version of all of this → **[fathighanem.com](https://fathighanem.com)**
+
 <br/>
 
+[![Portfolio](https://img.shields.io/badge/🎮_fathighanem.com-6E00FF?style=for-the-badge&labelColor=0D1117)](https://fathighanem.com)
 [![fggstore](https://img.shields.io/badge/🛒_fggstore.com-00FFC6?style=for-the-badge&labelColor=0D1117)](https://fggstore.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0D1117)](https://www.linkedin.com/in/fathi-ghanem/)
 [![Gmail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0D1117)](mailto:fathii.ghanem@gmail.com)
