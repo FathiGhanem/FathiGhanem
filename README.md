@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=30&pause=1000&color=00FFC6&center=true&vCenter=true&width=820&height=60&lines=fathi+ghanem;backend+engineer+%E2%80%94+java+%C2%B7+python+%C2%B7+go;founder+%40+fggstore.com+since+2018;i+build+the+systems+that+sell+the+games" alt="Fathi Ghanem" />
+<a href="https://fathighanem.com">
+  <img src="assets/hero-fulfillment.svg" width="100%" alt="Fathi Ghanem — Backend Engineer · Gaming E-Commerce · fggstore.com since 2018" />
+</a>
 
 <br/>
 
