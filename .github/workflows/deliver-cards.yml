@@ -1,0 +1,37 @@
+name: Deliver cards
+
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: deliver-cards
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    # Anyone can open an issue here, so this runs on a GitHub-hosted runner only.
+    # The bot never reads issue titles or bodies; it uses the author's login and id.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.labels.*.name, 'pull-card') ||
+      contains(github.event.issue.title, 'pull my card')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: cards
+          path: out
+      - name: Deliver
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 delivery/deliver.py --out out
