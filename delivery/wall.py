@@ -82,7 +82,7 @@ def render_wall(cards, avatars):
                    [(0, "#5ff3ff"), (.35, "#6494ff"), (.65, "#bf5af2"), (1, "#5ff3ff")])
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">Pull your own FGG card</title>
-<desc id="d">{issued} cards issued so far. A bot delivers your own FGG game card with your GitHub name on it. Click to pull one.</desc>
+<desc id="d">{issued} cards issued so far. A bot delivers your own FGG game card with your GitHub name on it. Click to pull one, or follow.</desc>
 <defs>
 <style>{FONTS}
 .tilt{{transform-origin:130px 131px;animation:tilt 6s ease-in-out infinite}}
@@ -129,7 +129,7 @@ def render_wall(cards, avatars):
 <rect x="24" y="214" width="672" height="34" rx="17" fill="url(#ctaG)" stroke="{CYAN}" stroke-opacity=".55"/>
 <g clip-path="url(#ctaClip)"><g class="cta"><rect x="-140" y="200" width="90" height="60" fill="url(#sheenG)" transform="rotate(20 -95 230)"/></g></g>
 <text x="46" y="238.5" font-family="{LOGO}" font-size="20" font-weight="700" font-style="italic" letter-spacing=".5" fill="{TEXT}">PULL YOUR CARD</text>
-<text x="212" y="235.5" font-family="{MONO}" font-size="11" letter-spacing=".5" fill="{MUTED}">free · one per GitHub account · delivered by a bot</text>
+<text x="212" y="235.5" font-family="{MONO}" font-size="11" letter-spacing=".5" fill="{MUTED}">click or just follow · one per account · delivered by a bot</text>
 <g class="nudge"><path d="M662 224l11 7-11 7z" fill="{CYAN}"/></g>
 </svg>
 """

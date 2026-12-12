@@ -2,11 +2,14 @@
 
 The bot behind the card drop on my profile.
 
-1. You open a [Pull a card](https://github.com/FathiGhanem/FathiGhanem/issues/new?template=pull-a-card.md) issue.
-2. [`deliver-cards.yml`](../.github/workflows/deliver-cards.yml) runs `deliver.py` on a GitHub-hosted runner.
-3. `deliver.py` rolls your rarity from your account id, renders your card, commits it to the [`cards`](https://github.com/FathiGhanem/FathiGhanem/tree/cards) branch, rebuilds the wall, replies with your card and closes the issue.
+There are two ways to get a card:
 
-It reads only the issue author's login and id. Titles and bodies are never used.
+- **Open a [Pull a card](https://github.com/FathiGhanem/FathiGhanem/issues/new?template=pull-a-card.md) issue.** The bot replies with your card within a minute and closes the issue.
+- **Follow me.** GitHub has no event for follows, so the bot checks once an hour and your card shows up on the wall.
+
+[`deliver-cards.yml`](../.github/workflows/deliver-cards.yml) runs `deliver.py` on a GitHub-hosted runner, on new issues and every hour. `deliver.py` rolls your rarity from your account id, renders your card, commits it to the [`cards`](https://github.com/FathiGhanem/FathiGhanem/tree/cards) branch and rebuilds the wall. Unfollowing later does not take the card back.
+
+It reads only logins, ids and account types. Issue titles are matched against a pattern; bodies are never read.
 
 Odds: common 55%, rare 30%, epic 12%, legendary 3%. The roll is fixed per account, so there are no rerolls.
 
