@@ -10,6 +10,105 @@
    "issue": 3,
    "file": "cards/002-fathighanem.svg",
    "thumb": "avatars/168119048.jpg"
+  },
+  {
+   "no": 3,
+   "login": "bkayed",
+   "id": 55999849,
+   "rarity": "COMMON",
+   "code": "git push origin main",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/003-bkayed.svg",
+   "thumb": "avatars/55999849.jpg"
+  },
+  {
+   "no": 4,
+   "login": "Alrfati-HazemY",
+   "id": 100070478,
+   "rarity": "RARE",
+   "code": "while alive { ship() }",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/004-alrfati-hazemy.svg",
+   "thumb": "avatars/100070478.png"
+  },
+  {
+   "no": 5,
+   "login": "S4IL21",
+   "id": 126200245,
+   "rarity": "LEGENDARY",
+   "code": "if (lag) { blame(wifi) }",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/005-s4il21.svg",
+   "thumb": "avatars/126200245.png"
+  },
+  {
+   "no": 6,
+   "login": "Musaab-Alrabie",
+   "id": 134999486,
+   "rarity": "COMMON",
+   "code": "sudo make coffee",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/006-musaab-alrabie.svg",
+   "thumb": "avatars/134999486.png"
+  },
+  {
+   "no": 7,
+   "login": "zyod",
+   "id": 170124299,
+   "rarity": "COMMON",
+   "code": "throw new RageQuit();",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/007-zyod.svg",
+   "thumb": "avatars/170124299.jpg"
+  },
+  {
+   "no": 8,
+   "login": "Mohammad-Abu-Alhayjaa",
+   "id": 208027676,
+   "rarity": "COMMON",
+   "code": "if bug { blame(\"DNS\") }",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/008-mohammad-abu-alhayjaa.svg",
+   "thumb": "avatars/208027676.png"
+  },
+  {
+   "no": 9,
+   "login": "AbedalazizAbuawwad",
+   "id": 224606861,
+   "rarity": "EPIC",
+   "code": "lives++;",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/009-abedalazizabuawwad.svg",
+   "thumb": "avatars/224606861.jpg"
+  },
+  {
+   "no": 10,
+   "login": "FathiiGhanem",
+   "id": 254222167,
+   "rarity": "EPIC",
+   "code": "throw new RageQuit();",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/010-fathiighanem.svg",
+   "thumb": "avatars/254222167.jpg"
+  },
+  {
+   "no": 11,
+   "login": "GustavoVSII",
+   "id": 337799943,
+   "rarity": "RARE",
+   "code": "git commit -m \"fixed\"",
+   "issued": "2026-12-12",
+   "via": "follow",
+   "file": "cards/011-gustavovsii.svg",
+   "thumb": "avatars/337799943.png"
   }
  ]
 }
