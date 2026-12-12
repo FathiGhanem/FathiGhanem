@@ -1,3 +1,15 @@
 {
- "cards": []
+ "cards": [
+  {
+   "no": 2,
+   "login": "FathiGhanem",
+   "id": 168119048,
+   "rarity": "RARE",
+   "code": "console.log(\"hi mom\");",
+   "issued": "2026-12-12",
+   "issue": 3,
+   "file": "cards/002-fathighanem.svg",
+   "thumb": "avatars/168119048.jpg"
+  }
+ ]
 }
