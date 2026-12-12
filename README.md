@@ -6,9 +6,9 @@
 
 ببيع أكواد… وبكتب الكود اللي بيبيعها
 
-<a href="https://github.com/FathiGhanem/FathiGhanem/issues/new?template=pull-a-card.md"><img src="https://raw.githubusercontent.com/FathiGhanem/FathiGhanem/cards/wall.svg" width="600" alt="Card drop: pull your own FGG card. Open an issue and a bot delivers a card with your GitHub name on it."></a>
+<a href="https://github.com/FathiGhanem/FathiGhanem/issues/new?template=pull-a-card.md"><img src="https://raw.githubusercontent.com/FathiGhanem/FathiGhanem/cards/wall.svg" width="600" alt="Card drop: pull your own FGG card. Open an issue or follow, and a bot delivers a card with your GitHub name on it."></a>
 
-<sub><a href="https://github.com/FathiGhanem/FathiGhanem/issues?q=label%3Apull-card">every card pulled so far</a> · <a href="https://github.com/FathiGhanem/FathiGhanem/tree/main/delivery">how the bot works</a></sub>
+<sub><a href="https://github.com/FathiGhanem/FathiGhanem/tree/cards/cards">every card pulled so far</a> · <a href="https://github.com/FathiGhanem/FathiGhanem/tree/main/delivery">how the bot works</a></sub>
 
 [<kbd>fggstore.com</kbd>](https://fggstore.com)&nbsp;
 [<kbd>fathighanem.com</kbd>](https://fathighanem.com)&nbsp;

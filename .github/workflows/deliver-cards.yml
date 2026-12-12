@@ -3,6 +3,8 @@ name: Deliver cards
 on:
   issues:
     types: [opened, labeled]
+  schedule:
+    - cron: "17 * * * *" # new followers; GitHub has no follow event
   workflow_dispatch:
 
 permissions:
@@ -16,9 +18,10 @@ concurrency:
 jobs:
   deliver:
     # Anyone can open an issue here, so this runs on a GitHub-hosted runner only.
-    # The bot never reads issue titles or bodies; it uses the author's login and id.
+    # The bot never reads issue bodies; it uses logins, ids and account types.
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
       contains(github.event.issue.labels.*.name, 'pull-card') ||
       contains(github.event.issue.title, 'pull my card')
     runs-on: ubuntu-latest

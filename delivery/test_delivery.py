@@ -90,6 +90,21 @@ class DeliverTest(unittest.TestCase):
             self.assertEqual([c["login"] for c in reg["cards"]], ["octocat", "torvalds"])
             xml.dom.minidom.parse(os.path.join(out, "wall.svg"))
 
+    def test_followers_get_cards_without_replies(self):
+        with tempfile.TemporaryDirectory() as out:
+            today = dt.date(2026, 12, 12)
+            no_avatar = lambda uid, size: b""  # noqa: E731
+            user = lambda login, uid, kind="User": {"login": login, "id": uid, "type": kind}  # noqa: E731
+            follows = [user("octocat", 583231), user("torvalds", 1024025), user("a-bot", 9, "Bot")]
+            replies, new = deliver.issue_cards(out, [self.issue(3, "octocat", 583231)], today, no_avatar, follows)
+            self.assertEqual([(e["login"], e["no"]) for e in new], [("octocat", 2), ("torvalds", 3)])
+            self.assertEqual([n for n, _ in replies], [3])
+            self.assertEqual(new[0]["issue"], 3)
+            self.assertEqual(new[1]["via"], "follow")
+
+            replies, new = deliver.issue_cards(out, [], today, no_avatar, follows)
+            self.assertEqual((replies, new), ([], []))
+
     def test_title_match_only_counts_pull_issues(self):
         self.assertTrue(deliver.TITLE.search("🎴 Pull my card"))
         self.assertFalse(deliver.TITLE.search("Typo in README"))

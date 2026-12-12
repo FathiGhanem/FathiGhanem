@@ -1,9 +1,11 @@
-"""The delivery bot. Runs in GitHub Actions when someone opens a "Pull a card" issue.
+"""The delivery bot. Runs in GitHub Actions when someone opens a "Pull a card"
+issue, and every hour for new followers.
 
-For every open pull issue it issues a card to the author (one per account),
-commits it to the `cards` branch, then replies with the card and closes the
-issue. It reads only the author's login and id; issue titles and bodies are
-never used.
+It issues a card (one per account) to the author of every open pull issue and
+to every follower of the profile, and commits the cards to the `cards` branch.
+Issue authors get a reply with their card and the issue is closed; followers
+just show up on the wall. It reads only logins, ids and account types; issue
+titles are matched against a pattern and bodies are never read.
 
     python delivery/deliver.py --out <checkout of the cards branch>
     python delivery/deliver.py --out <dir> --dry-run issues.json   # no network, no git
@@ -45,6 +47,17 @@ def open_pull_issues():
     issues = api("GET", f"/repos/{REPO}/issues?state=open&per_page=100&sort=created&direction=asc") or []
     return [i for i in issues if "pull_request" not in i and
             (any(lb["name"] == LABEL for lb in i.get("labels", [])) or TITLE.search(i.get("title") or ""))]
+
+
+def followers():
+    users, page = [], 1
+    while page <= 50:
+        batch = api("GET", f"/users/{OWNER}/followers?per_page=100&page={page}") or []
+        users += batch
+        if len(batch) < 100:
+            break
+        page += 1
+    return users
 
 
 def fetch_avatar(user_id, size):
@@ -120,25 +133,33 @@ def write(out, rel, data):
         fh.write(data)
 
 
-def issue_cards(out, issues, today, get_avatar):
-    """Issues cards for the given issues. Returns (replies, new entries)."""
+def is_person(user):
+    return user.get("type") == "User" and bool(LOGIN.fullmatch(user.get("login") or ""))
+
+
+def issue_cards(out, issues, today, get_avatar, follows=()):
+    """Issues cards to the authors of the given issues, then to followers that
+    have none yet. Returns (replies, new entries); followers get no reply."""
     registry = load_registry(out)
     by_id = {c["id"]: c for c in registry["cards"]}
     replies, new = [], []
-    for issue in sorted(issues, key=lambda i: i["number"])[:MAX_PER_RUN]:
-        user = issue["user"]
-        login, uid = user["login"], int(user["id"])
-        if user.get("type") != "User" or not LOGIN.fullmatch(login):
-            replies.append((issue["number"], NOT_A_PERSON))
+    todo = [(i["user"], i["number"]) for i in sorted(issues, key=lambda i: i["number"])[:MAX_PER_RUN]]
+    todo += [(u, None) for u in follows]
+    for user, number in todo:
+        if number is None and (len(new) >= MAX_PER_RUN or not is_person(user) or int(user["id"]) in by_id):
             continue
+        if not is_person(user):
+            replies.append((number, NOT_A_PERSON))
+            continue
+        login, uid = user["login"], int(user["id"])
         if uid in by_id:
-            replies.append((issue["number"], again_reply(by_id[uid])))
+            replies.append((number, again_reply(by_id[uid])))
             continue
         no = max([c["no"] for c in registry["cards"]], default=1) + 1
         card = visitor_card(login, uid, no, get_avatar(uid, 200), today)
         thumb = get_avatar(uid, 48)
         entry = {"no": no, "login": login, "id": uid, "rarity": card.rarity, "code": card.code,
-                 "issued": today.isoformat(), "issue": issue["number"],
+                 "issued": today.isoformat(), **({"issue": number} if number else {"via": "follow"}),
                  "file": f"cards/{no:03d}-{login.lower()}.svg"}
         write(out, entry["file"], render(card))
         if thumb:
@@ -147,7 +168,8 @@ def issue_cards(out, issues, today, get_avatar):
         registry["cards"].append(entry)
         by_id[uid] = entry
         new.append(entry)
-        replies.append((issue["number"], delivered_reply(entry)))
+        if number:
+            replies.append((number, delivered_reply(entry)))
     if new:
         write(out, "cards.json", json.dumps(registry, indent=1) + "\n")
         write(out, "wall.svg", render_wall(registry["cards"], load_avatars(out, registry["cards"])))
@@ -171,6 +193,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="checkout of the cards branch")
     ap.add_argument("--dry-run", metavar="ISSUES_JSON", help="fake issues; no network, no git")
+    ap.add_argument("--dry-followers", metavar="USERS_JSON", help="fake followers for --dry-run")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -178,17 +201,19 @@ def main():
     if args.dry_run:
         with open(args.dry_run, encoding="utf-8") as fh:
             issues = json.load(fh)
-        replies, new = issue_cards(args.out, issues, today, lambda uid, size: b"")
+        follows = []
+        if args.dry_followers:
+            with open(args.dry_followers, encoding="utf-8") as fh:
+                follows = json.load(fh)
+        replies, new = issue_cards(args.out, issues, today, lambda uid, size: b"", follows)
         for number, body in replies:
             print(f"--- reply to #{number}\n{body}")
         print(f"{len(new)} new card(s)")
         return
 
-    issues = open_pull_issues()
-    if not issues:
-        print("no open pull issues")
-        return
-    replies, new = issue_cards(args.out, issues, today, fetch_avatar)
+    issues, follows = open_pull_issues(), followers()
+    replies, new = issue_cards(args.out, issues, today, fetch_avatar, follows)
+    print(f"{len(issues)} open pull issue(s), {len(follows)} follower(s), {len(new)} new card(s)")
     if new:
         publish(args.out, new)  # the card must be live before the reply links to it
     for number, body in replies:
