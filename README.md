@@ -1,10 +1,14 @@
 <div align="center">
 
-<a href="https://fggstore.com"><img src="assets/card.svg" width="600" alt="An FGG Store game card issued to Fathi Ghanem, Backend Engineer. It flips over, a coin scratches the silver panel, and the code underneath reads: if paid { deliver(code) }"></a>
+<a href="https://fggstore.com"><img src="assets/card.svg" width="600" alt="An FGG Store game card issued to Fathi Ghanem, Backend Engineer. It flips over, a coin scratches the silver panel, and the code underneath reads: if paid { deliver(code) }. The QR code on the back opens fggstore.com."></a>
 
 ### I sell codes. I write the code that sells them.
 
 ببيع أكواد… وبكتب الكود اللي بيبيعها
+
+<a href="https://github.com/FathiGhanem/FathiGhanem/issues/new?template=pull-a-card.md"><img src="https://raw.githubusercontent.com/FathiGhanem/FathiGhanem/cards/wall.svg" width="600" alt="Card drop: pull your own FGG card. Open an issue and a bot delivers a card with your GitHub name on it."></a>
+
+<sub><a href="https://github.com/FathiGhanem/FathiGhanem/issues?q=label%3Apull-card">every card pulled so far</a> · <a href="https://github.com/FathiGhanem/FathiGhanem/tree/main/delivery">how the bot works</a></sub>
 
 [<kbd>fggstore.com</kbd>](https://fggstore.com)&nbsp;
 [<kbd>fathighanem.com</kbd>](https://fathighanem.com)&nbsp;
